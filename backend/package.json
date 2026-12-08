@@ -1,0 +1,11 @@
+{
+  "name": "skillswap-auth-api",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs"
+  },
+  "engines": {
+    "node": ">=20.12.0"
+  }
+}

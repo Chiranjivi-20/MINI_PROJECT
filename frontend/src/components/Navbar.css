@@ -1,0 +1,176 @@
+/* Styles the navigation bar, links, and responsive mobile menu. */
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: 16px 5%;
+  box-sizing: border-box;
+
+  background: linear-gradient(
+    270deg,
+    #1e293b,
+    #1d4ed8,
+    #6d28d9,
+    #0891b2,
+    #1e293b
+  );
+
+  background-size: 400% 400%;
+  animation: gradientAnimation 12s ease infinite;
+
+  color: white;
+  position: relative;
+  z-index: 1000;
+}
+/* Logo */
+.navbar-logo {
+  font-size: 24px;
+  font-weight: bold;
+  color: #38bdf8;
+  text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* Navigation links */
+.nav-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: white;
+  font-size: 16px;
+  white-space: nowrap;
+  transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+  color: #38bdf8;
+}
+
+/* Login button */
+.login-btn {
+  display: inline-block;
+  flex-shrink: 0;
+  white-space: nowrap;
+
+  background-color: #38bdf8;
+  color: #0f172a;
+  text-decoration: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  font-weight: bold;
+  transition: background-color 0.3s ease;
+}
+
+.login-btn:hover {
+  background-color: #7dd3fc;
+}
+
+/* Mobile menu button */
+.menu-toggle {
+  display: none;
+  flex-shrink: 0;
+  width: auto;
+
+  background: none;
+  border: none;
+  color: white;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+/* Tablet layout */
+@media (max-width: 900px) {
+  .navbar {
+    gap: 16px;
+    padding: 16px 4%;
+  }
+
+  .navbar-logo {
+    font-size: 21px;
+  }
+
+  .nav-links {
+    gap: 16px;
+  }
+
+  .login-btn {
+    padding: 9px 14px;
+  }
+}
+
+/* Mobile layout */
+@media (max-width: 768px) {
+  .navbar {
+    padding: 14px 5%;
+  }
+
+  .navbar-logo {
+    font-size: 21px;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    padding: 8px 0;
+
+    background-color: #1e293b;
+    box-sizing: border-box;
+  }
+
+  .nav-links.active {
+    display: flex;
+  }
+
+  .nav-links li {
+    text-align: center;
+    padding: 14px;
+  }
+
+  .nav-links a {
+    display: block;
+  }
+
+  .login-btn {
+    display: none;
+  }
+}
+/* Background color animation */
+@keyframes gradientAnimation {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}

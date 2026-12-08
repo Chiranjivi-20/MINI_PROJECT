@@ -1,0 +1,228 @@
+/* Styles the about page content, process cards, example, and responsive layout. */
+.ss-about-page {
+  display: flex;
+  flex-direction: column;
+}
+
+.ss[data-theme='light'] .ss-about-eyebrow {
+  color: #3d5fae;
+}
+
+.ss[data-theme='light'] .ss-about-step {
+  border-color: rgba(41, 62, 112, 0.16);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.78), rgba(238, 244, 255, 0.72));
+}
+
+.ss[data-theme='light'] .ss-about-step-number {
+  border-color: rgba(49, 84, 219, 0.28);
+  background: rgba(49, 84, 219, 0.1);
+  color: #3154a3;
+}
+
+.ss[data-theme='light'] .ss-about-example {
+  border-color: rgba(41, 62, 112, 0.18);
+  background: rgba(255, 255, 255, 0.58);
+}
+
+.ss[data-theme='light'] .ss-about-example-steps li::marker {
+  color: #3154a3;
+}
+
+.ss[data-theme='light'] .ss-about-credit-note {
+  background: rgba(54, 147, 200, 0.1);
+}
+
+.ss[data-theme='light'] .ss-about-footer {
+  border-color: rgba(41, 62, 112, 0.18);
+  background: rgba(207, 221, 250, 0.42);
+}
+
+.ss[data-theme='light'] .ss-about-footer a:last-child {
+  color: #3154a3;
+}
+
+.ss-about {
+  width: min(100% - 2.5rem, 70rem);
+  margin: 0 auto;
+  padding: clamp(3rem, 7vw, 6rem) 0;
+}
+
+.ss-about-intro {
+  max-width: 54rem;
+  margin: 0 auto clamp(4rem, 8vw, 7rem);
+}
+
+.ss-about-eyebrow {
+  margin: 0 0 0.65rem;
+  color: #a9c9ff;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.ss-about-intro h1 {
+  margin: 0 0 1.5rem;
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1.02;
+}
+
+.ss-about-intro > p:not(.ss-about-eyebrow) {
+  margin: 0 0 1.15rem;
+  color: var(--ink-soft);
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+
+.ss-about-section {
+  margin: 0 0 clamp(3.5rem, 7vw, 6rem);
+}
+
+.ss-about-section-heading {
+  margin-bottom: 1.75rem;
+}
+
+.ss-about-section-heading h2 {
+  margin: 0;
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: clamp(1.8rem, 4vw, 2.65rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+}
+
+.ss-about-steps {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: about-step;
+}
+
+.ss-about-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  min-width: 0;
+  padding: 1.25rem;
+  border: 1px solid rgba(220, 230, 255, 0.18);
+  border-radius: 1rem;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.025));
+  counter-increment: about-step;
+}
+
+.ss-about-step-number {
+  display: grid;
+  flex: 0 0 2.4rem;
+  width: 2.4rem;
+  height: 2.4rem;
+  place-items: center;
+  border: 1px solid rgba(169, 201, 255, 0.35);
+  border-radius: 50%;
+  background: rgba(47, 75, 255, 0.25);
+  color: #c6d8ff;
+  font-weight: 800;
+}
+
+.ss-about-step-number::before {
+  content: counter(about-step, decimal-leading-zero);
+}
+
+.ss-about-step h3,
+.ss-about-credit-note h3 {
+  margin: 0 0 0.45rem;
+  font-size: 1.08rem;
+}
+
+.ss-about-step p,
+.ss-about-example-intro,
+.ss-about-example-steps {
+  color: var(--ink-soft);
+  line-height: 1.7;
+}
+
+.ss-about-step p {
+  margin: 0;
+}
+
+.ss-about-example {
+  padding: clamp(1.25rem, 4vw, 2.5rem);
+  border: 1px solid rgba(220, 230, 255, 0.2);
+  border-radius: 1.25rem;
+  background: rgba(11, 24, 70, 0.28);
+}
+
+.ss-about-example-intro {
+  margin: 0 0 1rem;
+  font-size: 1.05rem;
+}
+
+.ss-about-example-steps {
+  display: grid;
+  gap: 0.7rem;
+  padding-left: 1.35rem;
+}
+
+.ss-about-example-steps li {
+  padding-left: 0.35rem;
+}
+
+.ss-about-example-steps li::marker {
+  color: #a9c9ff;
+  font-weight: 800;
+}
+
+.ss-about-credit-note {
+  margin-top: 1.5rem;
+  padding: 1.1rem 1.25rem;
+  border-left: 3px solid #67c6e8;
+  border-radius: 0 0.75rem 0.75rem 0;
+  background: rgba(54, 147, 200, 0.12);
+}
+
+.ss-about-credit-note p {
+  margin: 0;
+  color: var(--ink-soft);
+  line-height: 1.65;
+}
+
+.ss-about-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: auto clamp(1.25rem, 4vw, 3.5rem) 1rem;
+  padding: 1.25rem clamp(1.1rem, 2.5vw, 2rem);
+  border: 1px solid rgba(207, 220, 255, 0.2);
+  border-radius: 1rem;
+  background: rgba(12, 25, 72, 0.24);
+}
+
+.ss-about-footer a:last-child {
+  color: #c2d7ff;
+  text-underline-offset: 0.2em;
+}
+
+@media (max-width: 700px) {
+  .ss-about {
+    width: min(100% - 2rem, 70rem);
+  }
+
+  .ss-about-steps {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .ss-nav-links a[href="/about"] {
+    display: inline-flex;
+  }
+
+  .ss-about-footer {
+    flex-wrap: wrap;
+  }
+}

@@ -1,0 +1,8 @@
+.vercel
+.env*
+node_modules/
+**/node_modules/
+frontend/dist/
+backend/.venv/
+backend/.env
+backend/data/

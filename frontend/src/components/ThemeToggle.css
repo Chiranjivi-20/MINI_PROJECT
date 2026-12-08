@@ -1,0 +1,54 @@
+/* Styles the theme switch and its interactive states. */
+.ss-theme-toggle {
+  display: inline-flex;
+  width: 2.5rem;
+  height: 2.5rem;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: #fbbf24;
+  background: transparent;
+  cursor: pointer;
+  transition: background 180ms ease, transform 180ms ease;
+}
+
+.ss-theme-toggle:hover {
+  background: rgba(255, 255, 255, 0.12);
+  transform: rotate(20deg);
+}
+
+.ss-theme-toggle:focus-visible {
+  outline: 3px solid #80cfff;
+  outline-offset: 3px;
+}
+
+.ss-theme-toggle svg {
+  width: 1.4rem;
+  height: 1.4rem;
+  fill: currentColor;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-width: 1.8;
+}
+
+.ss[data-theme='light'] .ss-theme-toggle,
+.auth-page[data-theme='light'] .ss-theme-toggle {
+  color: #d97706;
+}
+
+.ss[data-theme='light'] .ss-theme-toggle:hover,
+.auth-page[data-theme='light'] .ss-theme-toggle:hover {
+  background: rgba(49, 84, 219, 0.1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ss-theme-toggle {
+    transition: none;
+  }
+
+  .ss-theme-toggle:hover {
+    transform: none;
+  }
+}
